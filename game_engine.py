@@ -28,4 +28,4 @@ def check_condition(state, cond):
         else:
             if state[k] < v:
                 return False
-    return True
+    return True  
