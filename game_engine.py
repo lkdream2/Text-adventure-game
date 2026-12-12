@@ -14,3 +14,18 @@ def init_state():
         "companion": "",
         "wounded": False
     }
+
+
+def check_condition(state, cond):
+    """判断条件是否满足"""
+    for k, v in cond.items():
+        if k == "companion":
+            if state[k] == v:
+                return False
+        elif isinstance(v, bool):
+            if state[k] != v:
+                return False
+        else:
+            if state[k] < v:
+                return False
+    return True
