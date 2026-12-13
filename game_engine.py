@@ -59,3 +59,30 @@ def run_game():
 
         if scene.get("is_end"):
             break
+
+
+print(scene["prompt"])
+        sel = input("请输入A/B/C：").upper()
+        while sel not in scene["choices"]:
+            sel = input("输入A/B/C：").upper()
+
+        opt = scene["choices"][sel]
+        if "cond" in opt:
+            ok = check_condition(state, opt["cond"])
+            if ok:
+                print(opt["msg_ok"])
+                apply_change(state, opt["set_ok"])
+            else:
+                print(opt["msg_no"])
+                if "set_no" in opt:
+                    apply_change(state, opt["set_no"])
+                if state.get("dead"):
+                    print("游戏结束")
+                    return
+        else:
+            print(opt["msg"])
+            apply_change(state, opt["set"])
+
+        if state["hp"] <= 0:
+            print("你体力耗尽，游戏结束。")
+            return
