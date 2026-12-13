@@ -43,4 +43,4 @@ scenes = {
                 "set_ok": {"water": -1},
                 "set_no": {"hp": -1}
             }
-        }}
+        }}}
