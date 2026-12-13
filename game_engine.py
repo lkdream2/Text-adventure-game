@@ -28,4 +28,15 @@ def check_condition(state, cond):
         else:
             if state[k] < v:
                 return False
-    return True  
+    return True
+
+
+def apply_change(state, changes):
+    """更新玩家状态"""
+    for k, val in changes.items():
+        if isinstance(val, bool):
+            state[k] = val
+        elif isinstance(val, str):
+            state[k] = val
+        else:
+            state[k] += val
