@@ -86,3 +86,14 @@ print(scene["prompt"])
         if state["hp"] <= 0:
             print("你体力耗尽，游戏结束。")
             return
+
+
+current = scene["next"]
+# 结局判定
+    print("\n==== 结局 ====")
+    if state["wounded"]:
+        print("感染结局：你的伤口开始发作，没能进入安全区。")
+    elif state["companion"] != "" and state["hp"] >= 4:
+        print("完美结局：你和小瑜一起平安到达安全区，活了下来。")
+    elif state["companion"] != "":
+        print("扶持结局：你受了重伤，但和小瑜一起活了下来。")
