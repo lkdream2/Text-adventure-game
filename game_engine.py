@@ -40,3 +40,22 @@ def apply_change(state, changes):
             state[k] = val
         else:
             state[k] += val
+
+
+def run_game():
+    print("末世逃生")
+    print("病毒爆发第7天，城市已经断电断水。")
+    print("感染者在街上游荡，你必须逃到城郊安全区。")
+    print("初始状态：体力 5，水 2，食物 2")
+    time.sleep(1)
+
+    state = init_state()
+    current = "start"
+
+    while True:
+        scene = scenes[current]
+        print(f"\n【{scene['title']}】")
+        print(scene["desc"])
+
+        if scene.get("is_end"):
+            break
