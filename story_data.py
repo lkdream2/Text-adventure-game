@@ -19,7 +19,6 @@ scenes = {
             }
         },
         "next": "stairs"
-    },"next": "stairs"
     },
     "stairs": {
         "title": "楼梯间",
