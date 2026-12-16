@@ -97,3 +97,8 @@ current = scene["next"]
         print("完美结局：你和小瑜一起平安到达安全区，活了下来。")
     elif state["companion"] != "":
         print("扶持结局：你受了重伤，但和小瑜一起活了下来。")
+    elif state["hp"] >= 3:
+        print("独行结局：你一个人成功逃到了安全区。")
+    else:
+        print("重伤结局：你勉强到达安全区，但身体已经受了重伤。")
+    print("游戏结束")
