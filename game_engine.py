@@ -60,11 +60,10 @@ def run_game():
         if scene.get("is_end"):
             break
 
-
-    print(scene["prompt"])
-    sel = input("请输入A/B/C：").upper()
-    while sel not in scene["choices"]:
-        sel = input("输入A/B/C：").upper()
+        print(scene["prompt"])
+        sel = input("请输入A/B/C：").upper()
+        while sel not in scene["choices"]:
+            sel = input("输入A/B/C：").upper()
 
         opt = scene["choices"][sel]
         if "cond" in opt:
@@ -87,18 +86,18 @@ def run_game():
             print("你体力耗尽，游戏结束。")
             return
 
+        current = scene["next"]
 
-current = scene["next"]
-# 结局判定
-print("\n==== 结局 ====")
-if state["wounded"]:
+    # 结局判定
+    print("\n==== 结局 ====")
+    if state["wounded"]:
         print("感染结局：你的伤口开始发作，没能进入安全区。")
-elif state["companion"] != "" and state["hp"] >= 4:
+    elif state["companion"] != "" and state["hp"] >= 4:
         print("完美结局：你和小瑜一起平安到达安全区，活了下来。")
-elif state["companion"] != "":
+    elif state["companion"] != "":
         print("扶持结局：你受了重伤，但和小瑜一起活了下来。")
-elif state["hp"] >= 3:
+    elif state["hp"] >= 3:
         print("独行结局：你一个人成功逃到了安全区。")
-else:
+    else:
         print("重伤结局：你勉强到达安全区，但身体已经受了重伤。")
-print("游戏结束")
+    print("游戏结束")
