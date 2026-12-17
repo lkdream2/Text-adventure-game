@@ -19,7 +19,7 @@ scenes = {
             }
         },
         "next": "stairs"
-    },
+    }, 
     "stairs": {
         "title": "楼梯间",
         "desc": "楼梯口有感染者堵着，它们听见声音后慢慢转了过来。",
@@ -43,7 +43,7 @@ scenes = {
                 "set_ok": {"water": -1},
                 "set_no": {"hp": -1}
             }
-        }
+        },
         "next": "shop"
     },
     "shop": {
