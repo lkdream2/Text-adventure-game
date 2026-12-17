@@ -57,8 +57,8 @@ def run_game():
         print(f"\n【{scene['title']}】")
         print(scene["desc"])
 
-    if scene.get("is_end"):
-        break
+        if scene.get("is_end"):
+            break
 
 
     print(scene["prompt"])
