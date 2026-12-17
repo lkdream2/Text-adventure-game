@@ -113,4 +113,61 @@ scenes = {
         "next": "bridge"
     },
     "bridge": {
+        "title": "天桥",
+        "desc": "天桥两头都出现了感染者，你被夹在了中间。",
+        "prompt": "A. 扔食物引开它们  B. 和同伴推倒广告牌  C. 硬冲过去",
+        "choices": {
+            "A": {
+                "cond": {"food": 2},
+                "msg_ok": "你把食物扔向远处，感染者被吸引过去，你趁机通过。",
+                "msg_no": "食物不够，你没能引开它们，体力-1。",
+                "set_ok": {"food": -2},
+                "set_no": {"hp": -1}
+            },
+            "B": {
+                "cond": {"companion": ""},
+                "msg_ok": "你和小瑜一起推倒广告牌，声音引开了感染者。",
+                "msg_no": "你一个人推不动广告牌，被感染者围攻，体力-2。",
+                "set_ok": {},
+                "set_no": {"wounded": True, "hp": -2}
+            },
+            "C": {
+                "msg": "你硬冲失败，被感染者抓伤，体力-2。",
+                "set": {"wounded": True, "hp": -2}
+            }
+        },
+        "next": "blockade"
+    },
+    "blockade": {
+        "title": "军方封锁线",
+        "desc": "士兵正在检查每个人的伤口，被咬的人不能进入安全区。",
+        "prompt": "A. 直接排队检查  B. 处理伤口后再排队  C. 从铁丝网绕过去",
+        "choices": {
+            "A": {
+                "cond": {"wounded": False},
+                "msg_ok": "检查通过，你被允许进入。",
+                "msg_no": "你的伤口被发现了，你被拦在了安全区外。游戏结束。",
+                "set_ok": {},
+                "set_no": {"dead": True}
+            },
+            "B": {
+                "cond": {"wounded": True, "med": 1},
+                "msg_ok": "你用抗生素处理了伤口，顺利通过检查。",
+                "msg_no": "你没有药，伤口被发现，游戏结束。",
+                "set_ok": {"wounded": False, "med": -1},
+                "set_no": {"dead": True}
+            },
+            "C": {
+                "msg": "你从铁丝网绕过去，被划伤了，体力-1。",
+                "set": {"hp": -1}
+            }
+        },
+        "next": "ending"
+    },
+    "ending": {
+        "title": "安全区",
+        "desc": "你终于来到了安全区门口。",
+        "is_end": True
+    }
+}
         
