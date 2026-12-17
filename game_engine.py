@@ -60,7 +60,8 @@ def run_game():
         if scene.get("is_end"):
             break
 
-        print(scene["prompt"])
+
+print(scene["prompt"])
         sel = input("请输入A/B/C：").upper()
         while sel not in scene["choices"]:
             sel = input("输入A/B/C：").upper()
@@ -86,9 +87,9 @@ def run_game():
             print("你体力耗尽，游戏结束。")
             return
 
-        current = scene["next"]
 
-    # 结局判定
+current = scene["next"]
+# 结局判定
     print("\n==== 结局 ====")
     if state["wounded"]:
         print("感染结局：你的伤口开始发作，没能进入安全区。")
