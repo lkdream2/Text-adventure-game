@@ -6,3 +6,5 @@ def test_scene_keys():
         assert "desc" in s
 def test_next_exist():
     for s in scenes.values():
+        if "next" in s:
+            assert s["next"] in scenes
